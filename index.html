@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ganpati Festival Wishes</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: sans-serif;
+      background: linear-gradient(135deg, #fff3cd, #ffe5b4);
+      padding: 30px;
+      font-size: 20px; /* 🔥 पूर्ण page चं default text मोठं केलं */
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+      display: inline-block;
+      padding: 40px; /* 🔥 content भोवती space वाढवला */
+      max-width: 500px;
+    }
+    .card img {
+      width: 250px; /* मोठा फोटो */
+      height: auto;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      color: #d62828;
+      font-size: 28px; /* 🔥 heading मोठं */
+    }
+    input {
+      padding: 15px;
+      width: 250px; /* input box मोठा */
+      font-size: 18px;
+    }
+    .footer {
+      margin-top: 20px;
+      font-size: 16px;
+      color: #555;
+    }
+    button {
+      padding: 15px 25px;
+      font-size: 18px; /* 🔥 button मोठा */
+      border-radius: 8px;
+      border: none;
+      background: #28a745;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Ganpati Photo -->
+    <img src="Image/image.jpg" alt="Ganpati Bappa">
+    
+    <h2>🎉 Ganpati Festival Wishes 🎉</h2>
+    <p>तुमचं नाव लिहा 👇</p>
+    
+    <input type="text" id="name" placeholder="Enter your name">
+    <br><br>
+    
+    <button onclick="sendWish()">Share on WhatsApp</button>
+    
+    <div class="footer">✨ Created by AmitM ✨</div>
+  </div>
+
+  <script>
+    function sendWish() {
+      var name = document.getElementById("name").value;
+      if(name === "") {
+        alert("कृपया तुमचं नाव भरा!");
+        return;
+      }
+      var msg = "🎉 Ganpati Bappa Morya 🙏\n\n" 
+              + name + " कडून खास शुभेच्छा! 🌸✨\n\n"
+              + "👉 पहा: https://amitm1234.github.io/festival-wishes/";
+      var url = "https://wa.me/?text=" + encodeURIComponent(msg);
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
