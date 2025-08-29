@@ -9,29 +9,29 @@
       font-family: sans-serif;
       background: linear-gradient(135deg, #fff3cd, #ffe5b4);
       padding: 30px;
-      font-size: 20px; /* 🔥 पूर्ण page चं default text मोठं केलं */
+      font-size: 20px;
     }
     .card {
       background: white;
       border-radius: 20px;
       box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
       display: inline-block;
-      padding: 40px; /* 🔥 content भोवती space वाढवला */
+      padding: 40px;
       max-width: 500px;
     }
     .card img {
-      width: 250px; /* मोठा फोटो */
+      width: 250px;
       height: auto;
       border-radius: 20px;
       margin-bottom: 20px;
     }
     h2 {
       color: #d62828;
-      font-size: 28px; /* 🔥 heading मोठं */
+      font-size: 28px;
     }
     input {
       padding: 15px;
-      width: 250px; /* input box मोठा */
+      width: 250px;
       font-size: 18px;
     }
     .footer {
@@ -41,7 +41,7 @@
     }
     button {
       padding: 15px 25px;
-      font-size: 18px; /* 🔥 button मोठा */
+      font-size: 18px;
       border-radius: 8px;
       border: none;
       background: #28a745;
@@ -50,6 +50,12 @@
     }
     button:hover {
       background: #218838;
+    }
+    /* Visitor counter style */
+    #visitor-counter {
+      margin-top: 15px;
+      font-size: 16px;
+      color: #555;
     }
   </style>
 </head>
@@ -65,11 +71,15 @@
     <br><br>
     
     <button onclick="sendWish()">Share on WhatsApp</button>
+
+    <!-- Visitor counter -->
+    <div id="visitor-counter">Loading visitors...</div>
     
     <div class="footer">✨ Created by AmitM ✨</div>
   </div>
 
   <script>
+    // WhatsApp Share Function
     function sendWish() {
       var name = document.getElementById("name").value;
       if(name === "") {
@@ -82,6 +92,18 @@
       var url = "https://wa.me/?text=" + encodeURIComponent(msg);
       window.open(url, "_blank");
     }
+
+    // Visitor Counter using CountAPI
+    fetch('https://api.countapi.xyz/hit/amitm1234/festival-wishes')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('visitor-counter').innerText = "Visitors: " + data.value;
+      })
+      .catch(err => {
+        console.log("CountAPI error:", err);
+        // Fallback for localhost / offline
+        document.getElementById('visitor-counter').innerText = "Visitors: 1";
+      });
   </script>
 </body>
 </html>
